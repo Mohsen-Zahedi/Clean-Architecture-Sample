@@ -1,0 +1,10 @@
+﻿@model Domain.Models.Course
+@{
+    ViewData["Title"] = "Index";
+}
+
+<img class="img-thumbnail" src="~/Images/@Model.ImageUrl" />
+<br />
+@Model.Name
+<br />
+@Model.Description

@@ -1,0 +1,27 @@
+﻿@model Application.ViewModels.CourseViewModels
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>name</th>
+            <th>Description</th>
+            <th>Image</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var item in Model.Courses)
+        {
+            <tr>
+                <td><a asp-controller="Course" asp-action="ShowCourse" asp-route-id="@item.Id">@item.Id</a></td>
+                <td>@item.Name</td>
+                <td>@item.Description</td>
+                <td><img class="img-thumbnail" style="max-width: 120px" src="~/Images/@item.ImageUrl" /></td>
+            </tr>
+        }
+    </tbody>
+</table>
